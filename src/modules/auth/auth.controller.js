@@ -16,5 +16,20 @@ export const authController = {
         } catch (error) {
             res.status(401).json({ message: error.message });
         }
-    }
+    },
+
+    refresh: async(req, res, next) => {
+        try {
+            const { refreshToken } = req.body;
+            const result = await authService.refresh(refreshToken);
+            //TODO verificar la session
+            // const session = await Session.findOne({
+            //     where: { refresh_token: refreshToken }
+            // });
+            res.json(result);
+        } catch (error) {
+            res.status(401).json({ message: error.message });
+        }
+
+    },
 }

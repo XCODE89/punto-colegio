@@ -24,6 +24,12 @@ export default {
         updated_at: new Date()
       },
       {
+        name: 'executive',
+        description: 'Course executive',
+        created_at: new Date(),
+        updated_at: new Date()
+      },
+      {
         name: 'parent',
         description: 'Student parent',
         created_at: new Date(),
@@ -40,6 +46,7 @@ export default {
         'president',
         'treasurer',
         'secretary',
+        'executive',
         'parent'
       ]
     });

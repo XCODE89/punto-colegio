@@ -1,7 +1,8 @@
-import { initRoleModel, initUserRoleModel } from "../modules/auth/index.js";
-import { initPasswordResetModel } from "../modules/passwordResets/passwordReset.model.js";
-import { initProfileModel } from "../modules/profiles/profile.model.js";
-import { initSessionModel } from "../modules/sessions/session.model.js";
+import { initUserRoleModel } from "../modules/auth/index.js";
+import { initPasswordResetModel } from "../modules/passwordResets/index.js";
+import { initProfileModel } from "../modules/profiles/index.js";
+import { initPermissionModel, initRoleModel, initRolePermissionModel } from "../modules/role/index.js";
+import { initSessionModel } from "../modules/sessions/index.js";
 import { initUserModel } from "../modules/users/index.js";
 
 export const initModels = (sequelize) => {
@@ -11,6 +12,8 @@ export const initModels = (sequelize) => {
     const PasswordReset = initPasswordResetModel(sequelize)
     const Role = initRoleModel(sequelize)
     const UserRole = initUserRoleModel(sequelize)
+    const Permission = initPermissionModel(sequelize)
+    const RolePermission = initRolePermissionModel(sequelize)
 
     User.hasOne(Profile, { foreignKey: 'user_id' });
     Profile.belongsTo(User);
@@ -20,16 +23,28 @@ export const initModels = (sequelize) => {
 
     User.hasMany(PasswordReset, { foreignKey: 'user_id' });
     PasswordReset.belongsTo(User);
-
+//! revisar estas relaciones
     User.belongsToMany(Role, {
         through: UserRole,
         foreignKey: 'user_id'
     });
-
     Role.belongsToMany(User, {
         through: UserRole,
         foreignKey: 'role_id'
     });
+
+    Role.belongsToMany(Permission, {
+        through: RolePermission,
+        foreignKey: "role_id"
+    });
+
+    // modules/roles/permission.model.js
+    Permission.belongsToMany(Role, {
+        through: RolePermission,
+        foreignKey: "permission_id"
+    });
+
+    
 
     return {
         User,
@@ -37,6 +52,7 @@ export const initModels = (sequelize) => {
         Session,
         PasswordReset,
         Role,
-        UserRole
+        UserRole,
+        Permission
     };
 }

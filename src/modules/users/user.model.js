@@ -10,6 +10,16 @@ export const initUserModel = (sequelize) => {
                 primaryKey: true
             },
 
+            first_name: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+            
+            last_name: {
+                type: DataTypes.STRING,
+                allowNull: false
+            },
+
             email: {
                 type: DataTypes.STRING,
                 unique: true
@@ -28,12 +38,11 @@ export const initUserModel = (sequelize) => {
 
             last_login_at: {
                 type: DataTypes.DATE,
-                allowNull: false
             },
 
             email_verified: {
                 type: DataTypes.BOOLEAN,
-                defaultValue: false,
+                defaultValue: true,
                 allowNull: false
             }
         },

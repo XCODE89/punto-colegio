@@ -2,13 +2,13 @@ import { userRepository } from "../../modules/users/user.repository.js";
 import { tokenService } from "../utils/token.util.js";
 
 export const authMiddleware = async(req, res, next) => {
+    const authHeader = req.headers.authorization;
+    if(!authHeader) throw new Error("Se requiere token")
+
+    const [, token] = authHeader.split(' ');
+    if (!token) throw new Error("Token inválido")
+
     try {
-        const authHeader = req.headers.authorization;
-        if(!authHeader) throw new Error("Se requiere token")
-
-        const [, token] = authHeader.split(' ');
-        if (!token) throw new Error("Token inválido")
-
         const payload = tokenService.compare(token);
         const user = await userRepository.findById(payload.id);
 

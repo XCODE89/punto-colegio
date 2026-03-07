@@ -2,12 +2,13 @@ import { userService } from "./user.service.js"
 
 export const userController = {
     register: async(req, res, next) => {
-        const { name, email, password } = req.body
+        const { first_name, last_name, email, password } = req.body
         try {
-            const user = await userService.create({ name, email, password })
+            const user = await userService.create({ first_name, last_name, email, password })
             res.status(201).json({
                 id: user.id,
-                name: user.name,
+                first_name: user.first_name,
+                last_name: user.last_name,
                 email: user.email
             });
             

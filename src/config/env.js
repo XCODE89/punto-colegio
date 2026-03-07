@@ -12,6 +12,7 @@ export const env = {
         PASSWORD : process.env.DB_PASSWORD || "postgres"
     },
     jwt: {
-        secret: process.env.JWT_SECRET || "changeme"
+        secret: process.env.JWT_SECRET || "changeme",
+        refresh: process.env.JWT_SECRET || "changeme"
     }
 }

@@ -11,8 +11,37 @@ export const authService = {
         const valid = await cryptoService.comparePassword(password, user.password)
         if(!valid) throw new Error("Credeniales inválidas")
 
-        const newToken = tokenService.generate({ id: user.id })
+        const accessToken = tokenService.generate({ id: user.id })
+        const refreshToken  = tokenService.refresh({ id: user.id })
 
-        return {newToken, user}
+        // TODO agregar el refreshtoken en la tala de sessions
+        // await Session.create({
+        //     user_id: user.id,
+        //     refresh_token: refreshToken,
+        //     expires_at: new Date(Date.now() + 30 * 86400000)
+        // });
+
+        return { accessToken, refreshToken}
     },
+
+    refresh: (refreshToken) => {
+        if (!refreshToken) {
+            throw new Error('Refresh token requerido');
+        }
+
+        //TODO implementar servicio de sesiones 
+        // const session = await repo.findByRefreshToken(refreshToken);
+        // if (!session) {
+        //     throw new Error('Sesión inválida');
+        // }
+        const decoded = tokenService.compareRefresh(refreshToken);
+        const newAccess = tokenService.generate({
+            //TODO verificar decoded.userId
+            userId: decoded.userId
+        })
+
+        return {
+            accessToken: newAccess
+        };
+    }
 }

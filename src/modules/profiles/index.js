@@ -1,0 +1,1 @@
+export { initProfileModel } from "./profile.model";

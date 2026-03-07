@@ -1,10 +1,12 @@
 import { models } from "../../config/database.js"
 
 export const userRepository = {
-    createUser: async ({name, email, hashedPassword}) => {
+    createUser: async ({ first_name,last_name, email, last_login_at, hashedPassword}) => {
         return await models.User.create({
-            name,
+            first_name,
+            last_name,
             email,
+            last_login_at,
             password_hash: hashedPassword,
         })
     },

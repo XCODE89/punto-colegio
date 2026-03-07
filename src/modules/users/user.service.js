@@ -2,17 +2,19 @@ import { cryptoService } from "../../shared/utils/crypto.util.js";
 import { userRepository } from "./user.repository.js"
 
 export const userService = {
-    create: async({name, email, password}) => {
+    create: async({ first_name, last_name, email, password}) => {
         // verifica existencia
         const userExist = await userRepository.findByEmail(email);
         if(userExist) throw new Error("Ha ocurrido un error");
-
+        const registerDate = new Date()
         const hashedPassword = await cryptoService.hashPassword(password)
 
         return await userRepository.createUser({
-            name,
+            first_name,
+            last_name,
             email,
-            v: hashedPassword
+            last_login_at: registerDate,
+            hashedPassword: hashedPassword
         })
     },
 
